@@ -1,0 +1,23 @@
+\begin{tabular}{llcc}
+\toprule
+ & & \multicolumn{2}{c}{Rejection ratio} \\
+\cmidrule(lr){3-4}
+Model, $\bar c$ & Release rule & $K=1{,}000$ & $K=3{,}000$ \\
+\midrule
+Network, 0.4 & Resample & 1.18 & 0.62 \\
+ & Uniform & 1.16 & 1.25 \\
+ & Exponential & 0.57 & 0.18 \\
+\addlinespace
+Network, 0.8 & Resample & 0.32 & 0.39 \\
+ & Uniform & 1.01 & 1.50 \\
+ & Exponential & 0.20 & 0.31 \\
+\addlinespace
+Boosted trees, 0.4 & Resample & 1.38 & 1.14 \\
+ & Uniform & 1.17 & 1.25 \\
+ & Exponential & 1.15 & 0.73 \\
+\addlinespace
+Boosted trees, 0.8 & Resample & 0.72 & 0.74 \\
+ & Uniform & 1.17 & 1.26 \\
+ & Exponential & 0.56 & 0.63 \\
+\bottomrule
+\end{tabular}

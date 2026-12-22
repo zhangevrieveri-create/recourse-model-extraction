@@ -1,0 +1,7 @@
+# Verification of the one-sided Airy sampling table (Appendix B), computed by _airy_table in 03_code/sim/lib.py
+grid_points,400001
+grid_max,14.0
+table_mean_rel_err_vs_2|a1|/3,-1.073e-12
+unnormalized_density_at_grid_max,2.015e-25
+fisher_x_cbar2_quadrature,7.574424
+kappa_star_16|a1|^3/27,7.574424

@@ -1,0 +1,14 @@
+% 2: . 02_plan/ _2026-12-02.md ( , ).
+\begin{tabular}{lp{11.2cm}}
+\toprule
+Applicants & Two groups, 15\% in the minority group; features with unit standard deviation. In each world, 20{,}000 applicants for training, 20{,}000 for testing and 20{,}000 more whose rejected members enlarge the pool of recourses. \\
+Scenario S1 & Logistic regression lending model; $d = 4$, 8, 20; Euclidean cost; every feature can be changed. \\
+Scenario S2 & $d = 8$; (a) network with one hidden layer of 16 units, (b) gradient boosting with 100 trees of depth 3; release with verification. \\
+Scenario S3 & $d = 8$, correlated features; logistic regression; five features can be changed; weighted Euclidean cost. \\
+Release rules & One-sided Airy, $\sin^2$, Gaussian buffer ($\alpha = 0.10$, 0.01), resample until approved, uniform, exponential, isotropic Gaussian, exact recourse. \\
+Noise level & $\bar c \in \{0.1, 0.2, 0.4, 0.8\}$ for every rule; perturbation along the boundary with standard deviation $\bar c$. \\
+Recourses & $K \in \{10, 30, 100, 300, 1{,}000, 3{,}000, 10{,}000\}$ (up to $3{,}000$ in S2). \\
+Attacks & Maximum likelihood with the release rule known; support attack; substitute model; decisions only. \\
+Replications & 20 worlds; 1{,}000 runs per cell in S1 and 200 in S2 and S3. \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,30 @@
+""": python data_check.py DATA_CSV OUT_CSV"""
+import sys, pandas as pd, numpy as np
+df = pd.read_csv(sys.argv[1], skiprows=[0], header=0)
+rows = []
+def add(item, got, readme): rows.append(dict(item=item, computed=got, readme=readme, match=("" if readme is None else int(got == readme))))
+add("rows", len(df), 30000); add("columns", df.shape[1], 25)
+add("ID continuous 1..30000", int((df.ID.to_numpy() == np.arange(1, 30001)).all()), 1)
+add("missing cells", int(df.isna().sum().sum()), 0)
+add("default (Y=1)", int(df.iloc[:, -1].sum()), 6636); add("default rate", round(float(df.iloc[:, -1].mean()), 4), 0.2212)
+vc = lambda c: df[c].value_counts().to_dict()
+for c, exp in (("SEX", {1: 11888, 2: 18112}), ("EDUCATION", {1: 10585, 2: 14030, 3: 4917, 4: 123, 0: 14, 5: 280, 6: 51}),
+               ("MARRIAGE", {1: 13659, 2: 15964, 3: 323, 0: 54})):
+    v = vc(c)
+    for k in sorted(exp): add(f"{c}={k}", int(v.get(k, 0)), exp[k])
+    add(f"{c} other values", int(len(set(v) - set(exp))), 0)
+v = vc("PAY_0")
+add("PAY_0=-2", int(v.get(-2, 0)), 2759); add("PAY_0=0", int(v.get(0, 0)), 14737); add("PAY_0=-1", int(v.get(-1, 0)), 5686)
+add("PAY_0 in 1..8", int(sum(n for k, n in v.items() if k >= 1)), 6818)
+add("LIMIT_BAL min", int(df.LIMIT_BAL.min()), 10000); add("LIMIT_BAL median", float(df.LIMIT_BAL.median()), 140000.0)
+add("AGE min", int(df.AGE.min()), 21); add("AGE median", float(df.AGE.median()), 34.0)
+add("BILL_AMT min", int(df[[f"BILL_AMT{i}" for i in range(1, 7)]].min().min()), -165580)
+add("PAY_AMT negative cells", int((df[[f"PAY_AMT{i}" for i in range(1, 7)]] < 0).sum().sum()), None)
+add("education merged: grad/univ/hs+other", "/".join(str(int(x)) for x in (np.sum(df.EDUCATION == 1), np.sum(df.EDUCATION == 2), np.sum(~df.EDUCATION.isin([1, 2])))), None)
+add("marriage merged: married/single/other", "/".join(str(int(x)) for x in (np.sum(df.MARRIAGE == 1), np.sum(df.MARRIAGE == 2), np.sum(~df.MARRIAGE.isin([1, 2])))), None)
+add("PAY_0 <=0 merged to not-delinquent (count)", int((df.PAY_0 <= 0).sum()), 2759 + 14737 + 5686)
+pd.DataFrame(rows).to_csv(sys.argv[2], index=False)
+print(pd.DataFrame(rows).to_string())
+b1 = int(df["BILL_AMT1"].min())
+print("BILL_AMT1 min", b1)
+pd.concat([pd.read_csv(sys.argv[2]), pd.DataFrame([dict(item="BILL_AMT1 min (README value is for BILL_AMT1)", computed=b1, readme=-165580.0, match=int(b1 == -165580))])]).to_csv(sys.argv[2], index=False)

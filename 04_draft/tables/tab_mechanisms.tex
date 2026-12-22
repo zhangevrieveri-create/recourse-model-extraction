@@ -1,0 +1,13 @@
+\begin{tabular}{llccc}
+\toprule
+Release rule & Distance $u$ past the boundary & Approval & $I(f)\,\bar c^{2}$ & Leading error of the intermediary \\
+\midrule
+One-sided Airy (this paper) & $\propto \mathrm{Ai}(u/\ell+a_1)^2$, $u\ge 0$ & 1 & 7.574 & $0.363\,\bar c/\sqrt{K}$ \\
+$\sin^2$ (bounded cost) & $(1/\bar c)\sin^2\{\pi u/(2\bar c)\}$, $0\le u\le 2\bar c$ & 1 & 9.870 & $0.318\,\bar c/\sqrt{K}$ \\
+Gaussian buffer, $\alpha=0.10$ & $N(\bar c,s^2)$, $s=\bar c/z_{0.90}$ & 0.90 & 1.642 & $0.780\,\bar c/\sqrt{K}$ \\
+Gaussian buffer, $\alpha=0.01$ & $N(\bar c,s^2)$, $s=\bar c/z_{0.99}$ & 0.99 & 5.412 & $0.430\,\bar c/\sqrt{K}$ \\
+Resample until approved & half-normal, mean $\bar c$ & 1 & $\infty$ & $2.22\,\bar c/K$ \\
+Uniform & uniform on $[0,2\bar c]$ & 1 & $\infty$ & $2.83\,\bar c/K$ \\
+Exponential & exponential, mean $\bar c$ & 1 & $\infty$ & $1.41\,\bar c/K$ \\
+\bottomrule
+\end{tabular}

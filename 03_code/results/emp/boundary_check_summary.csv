@@ -1,0 +1,3 @@
+model,world,n_checked,found,found_rate,via_fallback,pass_only_actionable_among_found,pass_only_actionable_of_200,pass_at_boundary_among_found,pass_at_boundary_of_200,pass_approved_after_1e3_among_found,pass_approved_after_1e3_of_200,pass_all_three_of_n,median_dist_restricted,median_dist_unrestricted_lib,frac_restricted_ge_unrestricted,max_abs_h_net
+net,0,200,198,0.99,0,1.0,0.99,1.0,0.99,1.0,0.99,0.99,0.8817128113483701,0.6587494616152192,0.9796954314720813,9.94374249607688e-10
+tree,0,200,198,0.99,81,1.0,0.99,1.0,0.99,0.98989898989899,0.98,0.98,1.526438070776444,1.4336970486911014,0.4625,
